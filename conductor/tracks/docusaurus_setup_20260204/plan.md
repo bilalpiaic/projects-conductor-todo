@@ -1,0 +1,29 @@
+# Plan: Set up Docusaurus Publishing and Core Book Structure
+
+This plan outlines the tasks to set up the Docusaurus publishing platform and establish the core structure for the book content.
+
+## Phase 1: Docusaurus Project Initialization
+
+- [ ] Task: Create Docusaurus project directory
+    - [ ] Implement: Create a new subdirectory for the Docusaurus project (e.g., `book/`).
+- [ ] Task: Initialize Docusaurus project
+    - [ ] Implement: Run the Docusaurus initialization command within the new directory.
+    - [ ] Implement: Verify basic Docusaurus project structure is created.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Docusaurus Project Initialization' (Protocol in workflow.md)
+
+## Phase 2: Basic Configuration and Content Structure
+
+- [ ] Task: Configure Docusaurus `docusaurus.config.js`
+    - [ ] Write Tests: Create a test to verify the `docusaurus.config.js` contains the correct `title`, `tagline`, and `url`. (This might be a simple file content check or a mock build check).
+    - [ ] Implement: Update `docusaurus.config.js` with the project title, tagline, and placeholder favicon path.
+- [ ] Task: Create initial book content structure
+    - [ ] Write Tests: Create a test to verify the existence of a `docs` directory and an initial `introduction.md` file within it.
+    - [ ] Implement: Create the `docs` directory and a placeholder `introduction.md` file.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Basic Configuration and Content Structure' (Protocol in workflow.md)
+
+## Phase 3: GitHub Pages Deployment Setup
+
+- [ ] Task: Configure GitHub Pages deployment settings
+    - [ ] Write Tests: Create a test to verify `docusaurus.config.js` contains the correct `baseUrl` and `projectName` for GitHub Pages.
+    - [ ] Implement: Update `docusaurus.config.js` with `baseUrl` and `projectName` appropriate for GitHub Pages deployment.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: GitHub Pages Deployment Setup' (Protocol in workflow.md)
