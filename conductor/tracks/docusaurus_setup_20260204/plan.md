@@ -2,7 +2,7 @@
 
 This plan outlines the tasks to set up the Docusaurus publishing platform and establish the core structure for the book content.
 
-## Phase 1: Docusaurus Project Initialization
+## Phase 1: Docusaurus Project Initialization [checkpoint: dc57a9b]
 
 - [x] Task: Create Docusaurus project directory 5fd47b3
     - [ ] Implement: Create a new subdirectory for the Docusaurus project (e.g., `book/`).
