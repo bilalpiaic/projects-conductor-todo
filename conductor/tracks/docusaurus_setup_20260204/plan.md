@@ -11,7 +11,7 @@ This plan outlines the tasks to set up the Docusaurus publishing platform and es
     - [ ] Implement: Verify basic Docusaurus project structure is created.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Docusaurus Project Initialization' (Protocol in workflow.md)
 
-## Phase 2: Basic Configuration and Content Structure
+## Phase 2: Basic Configuration and Content Structure [checkpoint: 4b666d9]
 
 - [x] Task: Configure Docusaurus `docusaurus.config.js` 83e51d9
     - [ ] Write Tests: Create a test to verify the `docusaurus.config.js` contains the correct `title`, `tagline`, and `url`. (This might be a simple file content check or a mock build check).
