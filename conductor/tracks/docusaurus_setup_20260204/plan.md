@@ -21,7 +21,7 @@ This plan outlines the tasks to set up the Docusaurus publishing platform and es
     - [ ] Implement: Create the `docs` directory and a placeholder `introduction.md` file.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Basic Configuration and Content Structure' (Protocol in workflow.md)
 
-## Phase 3: GitHub Pages Deployment Setup [checkpoint: a8689e7]
+## Phase 3: GitHub Pages Deployment Setup [checkpoint: a8689e7] [x]
 
 - [x] Task: Configure GitHub Pages deployment settings 0bfa3eb
     - [ ] Write Tests: Create a test to verify `docusaurus.config.js` contains the correct `baseUrl` and `projectName` for GitHub Pages.
