@@ -20,14 +20,14 @@ const config = {
   },
 
   // Set the production url of your site here
-  url: 'https://<your-github-username>.github.io',
+  url: 'https://bilalpiaic.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/ai-spec-driven-unified-book-project/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: '<your-github-username>', // Usually your GitHub org/user name.
+  organizationName: 'bilalpiaic', // Usually your GitHub org/user name.
   projectName: 'ai-spec-driven-unified-book-project', // Usually your repo name.
 
   onBrokenLinks: 'throw',
@@ -83,8 +83,7 @@ const config = {
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: 'My Site',
-        logo: {
+                  title: 'AI/Spec-Driven Unified Book',        logo: {
           alt: 'My Site Logo',
           src: 'img/logo.svg',
         },
@@ -111,7 +110,7 @@ const config = {
             items: [
               {
                 label: 'Tutorial',
-                to: '/docs/intro',
+                to: '/docs/introduction',
               },
             ],
           },
