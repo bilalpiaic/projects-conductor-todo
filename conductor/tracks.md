@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Set up Docusaurus Publishing and Core Book Structure**
+- [x] **Track: Set up Docusaurus Publishing and Core Book Structure**
   *Link: [./tracks/docusaurus_setup_20260204/](./tracks/docusaurus_setup_20260204/)*
