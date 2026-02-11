@@ -19,6 +19,9 @@ testpaths = ["tests"]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+packages = ["app"]
+
 [tool.pdm]
 distribution = false
 
