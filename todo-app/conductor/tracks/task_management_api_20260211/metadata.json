@@ -1,0 +1,8 @@
+{
+"track_id": "task_management_api_20260211",
+"type": "feature",
+"status": "new",
+"created_at": "2026-02-11T00:00:00Z",
+"updated_at": "2026-02-11T00:00:00Z",
+"description": "Implement core API for task management (add, edit, delete tasks)"
+}
