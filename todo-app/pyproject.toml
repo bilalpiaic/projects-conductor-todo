@@ -14,7 +14,7 @@ requires-python = ">=3.9"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-asyncio_mode = "auto"
+addopts = "--doctest-modules --strict-markers --asyncio-mode=auto"
 
 [build-system]
 requires = ["setuptools>=61.0"]
