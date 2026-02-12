@@ -7,7 +7,7 @@ from app.database import engine, get_session
 
 # This should be a test-specific database URL.
 # For now, we'll use a dummy one that will still require a running DB to pass.
-TEST_DATABASE_URL = "postgresql://user:password@db:5432/test_todoapp"
+TEST_DATABASE_URL = "postgresql://user:password@localhost:5432/test_todoapp"
 
 def test_create_db_and_tables():
     # This test will attempt to create tables.
