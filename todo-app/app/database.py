@@ -4,7 +4,7 @@ from sqlmodel import Session, SQLModel, create_engine
 import os
 
 # Use an environment variable for the database URL for flexibility
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:password@db:5432/todoapp")
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:password@localhost:5432/todoapp")
 
 engine = create_engine(DATABASE_URL, echo=True)
 
