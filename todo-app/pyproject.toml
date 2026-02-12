@@ -6,6 +6,7 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "sqlmodel",
+    "psycopg2-binary",
 ]
 
 [tool.uv]
