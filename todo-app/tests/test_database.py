@@ -1,6 +1,6 @@
 import os
 import pytest
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError
 from sqlmodel import SQLModel, Session
 from app.database import engine, get_session
@@ -31,7 +31,7 @@ def test_get_session():
         session = next(get_session())
         assert isinstance(session, Session)
         # Attempt a dummy query to ensure the session is active
-        session.execute("SELECT 1")
+        session.execute(text("SELECT 1"))
     except OperationalError as e:
         pytest.fail(f"Could not get a database session: {e}. Is PostgreSQL running at {TEST_DATABASE_URL}?")
     except Exception as e:
