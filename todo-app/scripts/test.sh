@@ -21,4 +21,4 @@ uv pip install -e ".[dev]"
 
 # Run pytest
 echo "Running pytest tests..."
-pytest
+pytest "$@"
