@@ -36,3 +36,18 @@ def test_get_session():
         pytest.fail(f"Could not get a database session: {e}. Is PostgreSQL running at {TEST_DATABASE_URL}?")
     except Exception as e:
         pytest.fail(f"Getting session failed: {e}")
+
+def test_create_task_failing():
+    # This test should fail because the Task model is not yet defined.
+    os.environ["DATABASE_URL"] = TEST_DATABASE_URL
+    with pytest.raises(Exception) as excinfo:
+        from app.models import Task  # This import should fail
+        # Even if import succeeds, creating or saving a Task should fail without proper setup
+        task = Task(title="Test Task")
+        with Session(engine) as session:
+            session.add(task)
+            session.commit()
+    assert "ModuleNotFoundError: No module named 'app.models'" in str(excinfo.value) or \
+           "NameError: name 'Task' is not defined" in str(excinfo.value) or \
+           "sqlalchemy.exc" in str(excinfo.value)
+
