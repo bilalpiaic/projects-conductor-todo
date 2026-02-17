@@ -7,7 +7,7 @@ This plan outlines the steps to implement the core API functionalities for task 
 - [x] Task: Set up PostgreSQL database connection and basic configuration. [dependency_updated: bc19ca2] [b5137f0]
     - [x] Write Failing Tests: Test database connection and ORM setup. [0c0b9c7]
     - [x] Implement to Pass Tests: Implement database connection and initial ORM configuration. [f7e9ec7]
-- [~] Task: Define the Task data model using ORM (e.g., SQLModel/SQLAlchemy).
+- [x] Task: Define the Task data model using ORM (e.g., SQLModel/SQLAlchemy). [d5f5b5b]
     - [x] Write Failing Tests: Test Task model creation, field validation. [53bf5a3]
     - [x] Implement to Pass Tests: Implement Task model with specified fields and types. [847a969]
 - [ ] Task: Implement database migrations for the Task model.
