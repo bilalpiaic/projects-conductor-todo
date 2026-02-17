@@ -26,7 +26,8 @@ def test_alembic_upgrade_success():
             text=True,
             env={**os.environ, "PYTHONPATH": "."} # Ensure alembic can find app modules
         )
-        assert "Running upgrade" in result.stdout or "No changes in schema detected" in result.stdout, \
-            f"Alembic upgrade failed: {result.stderr}"
+        combined_output = result.stdout + result.stderr
+        assert "Running upgrade" in combined_output or "No changes in schema detected" in combined_output, \
+            f"Alembic upgrade failed. Stdout: {result.stdout}, Stderr: {result.stderr}"
     except subprocess.CalledProcessError as e:
         pytest.fail(f"Alembic upgrade command failed: {e.stderr}")
