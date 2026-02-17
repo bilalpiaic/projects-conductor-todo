@@ -2,7 +2,7 @@
 
 This plan outlines the steps to implement the core API functionalities for task management.
 
-## Phase 1: Database Setup and Task Model
+## Phase 1: Database Setup and Task Model [checkpoint: 10c76f5]
 
 - [x] Task: Set up PostgreSQL database connection and basic configuration. [dependency_updated: bc19ca2] [b5137f0]
     - [x] Write Failing Tests: Test database connection and ORM setup. [0c0b9c7]
