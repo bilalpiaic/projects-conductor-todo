@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlmodel
+psycopg2-binary
+
+[dev]
+pytest>=8.1.1
+httpx>=0.27.0
+pytest-asyncio
+pytest-cov
+alembic
