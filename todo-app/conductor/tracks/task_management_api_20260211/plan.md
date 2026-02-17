@@ -17,7 +17,7 @@ This plan outlines the steps to implement the core API functionalities for task 
 
 ## Phase 2: Core Task API Endpoints
 
-- [ ] Task: Implement API endpoint for creating a new task (POST /tasks).
+- [~] Task: Implement API endpoint for creating a new task (POST /tasks).
     - [ ] Write Failing Tests: Test task creation with valid and invalid data.
     - [ ] Implement to Pass Tests: Implement POST /tasks endpoint.
 - [ ] Task: Implement API endpoint for retrieving all tasks (GET /tasks).
