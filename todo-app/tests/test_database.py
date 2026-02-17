@@ -2,8 +2,9 @@ import os
 import pytest
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError
-from sqlmodel import SQLModel, Session
+from sqlmodel import SQLModel, Session, select
 from app.database import engine, get_session
+from app.models import Task # Now we can import Task
 
 # This should be a test-specific database URL.
 # For now, we'll use a dummy one that will still require a running DB to pass.
@@ -37,17 +38,37 @@ def test_get_session():
     except Exception as e:
         pytest.fail(f"Getting session failed: {e}")
 
-def test_create_task_failing():
-    # This test should fail because the Task model is not yet defined.
+def test_create_task_success():
     os.environ["DATABASE_URL"] = TEST_DATABASE_URL
-    with pytest.raises(Exception) as excinfo:
-        from app.models import Task  # This import should fail
-        # Even if import succeeds, creating or saving a Task should fail without proper setup
-        task = Task(title="Test Task")
-        with Session(engine) as session:
-            session.add(task)
-            session.commit()
-    assert "ModuleNotFoundError: No module named 'app.models'" in str(excinfo.value) or \
-           "NameError: name 'Task' is not defined" in str(excinfo.value) or \
-           "sqlalchemy.exc" in str(excinfo.value)
+    SQLModel.metadata.create_all(engine) # Ensure tables are created
+    
+    with Session(engine) as session:
+        task_1 = Task(title="Task 1", description="Description for task 1")
+        task_2 = Task(title="Task 2")
+        session.add(task_1)
+        session.add(task_2)
+        session.commit()
 
+        session.refresh(task_1)
+        session.refresh(task_2)
+
+        assert task_1.id is not None
+        assert task_1.title == "Task 1"
+        assert task_2.id is not None
+        assert task_2.title == "Task 2"
+
+def test_get_task_by_id():
+    os.environ["DATABASE_URL"] = TEST_DATABASE_URL
+    SQLModel.metadata.create_all(engine) # Ensure tables are created
+    
+    with Session(engine) as session:
+        task_1 = Task(title="Task to retrieve", description="Description for task to retrieve")
+        session.add(task_1)
+        session.commit()
+        session.refresh(task_1)
+
+        retrieved_task = session.exec(select(Task).where(Task.id == task_1.id)).first()
+
+        assert retrieved_task is not None
+        assert retrieved_task.id == task_1.id
+        assert retrieved_task.title == "Task to retrieve"
