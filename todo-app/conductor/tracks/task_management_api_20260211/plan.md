@@ -9,7 +9,7 @@ This plan outlines the steps to implement the core API functionalities for task 
     - [x] Implement to Pass Tests: Implement database connection and initial ORM configuration. [f7e9ec7]
 - [~] Task: Define the Task data model using ORM (e.g., SQLModel/SQLAlchemy).
     - [x] Write Failing Tests: Test Task model creation, field validation. [53bf5a3]
-    - [ ] Implement to Pass Tests: Implement Task model with specified fields and types.
+    - [x] Implement to Pass Tests: Implement Task model with specified fields and types. [847a969]
 - [ ] Task: Implement database migrations for the Task model.
     - [ ] Write Failing Tests: Test migration creation and application.
     - [ ] Implement to Pass Tests: Implement initial migration for Task model.
