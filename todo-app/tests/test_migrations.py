@@ -1,13 +1,32 @@
 import subprocess
 import pytest
 import os
+from pathlib import Path
 
-def test_alembic_revision_failing():
-    # This test expects `alembic revision` to fail if Alembic is not initialized.
-    assert False, "Forcing a failure to confirm test execution in Red phase"
+# Assuming alembic.ini and the alembic directory are in the project root
+ALEMBIC_INI_PATH = "alembic.ini"
+ALEMBIC_VERSIONS_PATH = "alembic/versions"
 
-def test_alembic_upgrade_failing():
-    # This test expects `alembic upgrade head` to fail if no migrations exist
-    # or if Alembic is not initialized.
-    with pytest.raises(subprocess.CalledProcessError):
-        subprocess.run(["alembic", "upgrade", "head"], check=True, capture_output=True)
+def test_alembic_revision_success():
+    # This test assumes Alembic has been initialized and a revision generated.
+    # We check for the existence of the migration file.
+    migration_files = list(Path(ALEMBIC_VERSIONS_PATH).glob("*.py"))
+    assert len(migration_files) > 0, "No Alembic migration file found."
+
+def test_alembic_upgrade_success():
+    # This test applies the migrations to the test database.
+    # It assumes the test database is running and configured in alembic.ini.
+    os.environ["DATABASE_URL"] = "postgresql://user:password@localhost:5432/test_todoapp" # Ensure correct DB for test
+    try:
+        # Run alembic upgrade head
+        result = subprocess.run(
+            [".venv/bin/alembic", "upgrade", "head"],
+            check=True,
+            capture_output=True,
+            text=True,
+            env={**os.environ, "PYTHONPATH": "."} # Ensure alembic can find app modules
+        )
+        assert "Running upgrade" in result.stdout or "No changes in schema detected" in result.stdout, \
+            f"Alembic upgrade failed: {result.stderr}"
+    except subprocess.CalledProcessError as e:
+        pytest.fail(f"Alembic upgrade command failed: {e.stderr}")
