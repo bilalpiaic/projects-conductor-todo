@@ -46,3 +46,10 @@ def read_tasks(
     
     tasks = session.exec(query).all()
     return tasks
+
+@router.get("/{task_id}", response_model=Task) # New endpoint
+def read_task(*, session: Session = Depends(get_session), task_id: UUID):
+    task = session.get(Task, task_id)
+    if not task:
+        raise HTTPException(status_code=404, detail="Task not found")
+    return task
