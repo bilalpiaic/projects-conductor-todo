@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional
+from typing import Optional, List # Import List for response_model
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -27,3 +27,22 @@ def create_task(*, session: Session = Depends(get_session), task: TaskCreate):
     session.commit()
     session.refresh(db_task)
     return db_task
+
+@router.get("/", response_model=List[Task]) # New endpoint
+def read_tasks(
+    *,
+    session: Session = Depends(get_session),
+    category: Optional[str] = None,
+    due_date_before: Optional[datetime] = None,
+    due_date_after: Optional[datetime] = None,
+):
+    query = select(Task)
+    if category:
+        query = query.where(Task.category == category)
+    if due_date_before:
+        query = query.where(Task.due_date < due_date_before)
+    if due_date_after:
+        query = query.where(Task.due_date > due_date_after)
+    
+    tasks = session.exec(query).all()
+    return tasks
