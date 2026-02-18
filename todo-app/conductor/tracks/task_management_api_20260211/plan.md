@@ -22,7 +22,7 @@ This plan outlines the steps to implement the core API functionalities for task 
     - [x] Implement to Pass Tests: Implement POST /tasks endpoint. [f69ae28]
 - [~] Task: Implement API endpoint for retrieving all tasks (GET /tasks).
     - [x] Write Failing Tests: Test retrieval of multiple tasks, including filtering. [8cadee48]
-    - [ ] Implement to Pass Tests: Implement GET /tasks endpoint with optional filters.
+    - [x] Implement to Pass Tests: Implement GET /tasks endpoint with optional filters. [1390718]
 - [ ] Task: Implement API endpoint for retrieving a single task by ID (GET /tasks/{task_id}).
     - [ ] Write Failing Tests: Test retrieval of existing and non-existing tasks.
     - [ ] Implement to Pass Tests: Implement GET /tasks/{task_id} endpoint.
