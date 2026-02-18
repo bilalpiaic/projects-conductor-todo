@@ -20,6 +20,13 @@ class TaskCreate(SQLModel):
     due_date: Optional[datetime] = None
     category: Optional[str] = None
 
+class TaskUpdate(SQLModel): # New Pydantic model for partial updates
+    title: Optional[str] = None
+    description: Optional[str] = None
+    due_date: Optional[datetime] = None
+    category: Optional[str] = None
+    completed: Optional[bool] = None
+
 @router.post("/", response_model=Task, status_code=status.HTTP_201_CREATED)
 def create_task(*, session: Session = Depends(get_session), task: TaskCreate):
     db_task = Task.from_orm(task)
@@ -53,3 +60,20 @@ def read_task(*, session: Session = Depends(get_session), task_id: UUID):
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
     return task
+
+@router.put("/{task_id}", response_model=Task) # New endpoint
+def update_task(*, session: Session = Depends(get_session), task_id: UUID, task: TaskUpdate):
+    db_task = session.get(Task, task_id)
+    if not db_task:
+        raise HTTPException(status_code=404, detail="Task not found")
+    
+    task_data = task.dict(exclude_unset=True) # Exclude unset fields for partial updates
+    for key, value in task_data.items():
+        setattr(db_task, key, value)
+    
+    db_task.updated_at = datetime.utcnow() # Update timestamp
+
+    session.add(db_task)
+    session.commit()
+    session.refresh(db_task)
+    return db_task
