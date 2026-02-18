@@ -24,7 +24,7 @@ This plan outlines the steps to implement the core API functionalities for task 
     - [x] Write Failing Tests: Test retrieval of multiple tasks, including filtering. [8cadee48]
     - [x] Implement to Pass Tests: Implement GET /tasks endpoint with optional filters. [1390718]
 - [~] Task: Implement API endpoint for retrieving a single task by ID (GET /tasks/{task_id}).
-    - [ ] Write Failing Tests: Test retrieval of existing and non-existing tasks.
+    - [x] Write Failing Tests: Test retrieval of existing and non-existing tasks. [8cadee48]
     - [ ] Implement to Pass Tests: Implement GET /tasks/{task_id} endpoint.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Core Task API Endpoints' (Protocol in workflow.md)
 
