@@ -10,3 +10,4 @@ fastapi_uv_project.egg-info/top_level.txt
 tests/test_database.py
 tests/test_main.py
 tests/test_migrations.py
+tests/test_tasks_api.py

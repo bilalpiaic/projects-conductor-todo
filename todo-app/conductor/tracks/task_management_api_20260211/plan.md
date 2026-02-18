@@ -15,7 +15,7 @@ This plan outlines the steps to implement the core API functionalities for task 
     - [x] Implement to Pass Tests: Implement initial migration for Task model. [aee8de0]
 - [~] Task: Conductor - User Manual Verification 'Phase 1: Database Setup and Task Model' (Protocol in workflow.md)
 
-## Phase 2: Core Task API Endpoints
+## Phase 2: Core Task API Endpoints [checkpoint: 33cd15f]
 
 - [x] Task: Implement API endpoint for creating a new task (POST /tasks). [09a3203]
     - [x] Write Failing Tests: Test task creation with valid and invalid data. [a95e35f]
