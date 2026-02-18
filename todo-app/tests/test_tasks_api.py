@@ -20,14 +20,14 @@ def test_create_task_api_failing():
     # or to not correctly handle POST requests.
     # We expect a 404 Not Found or 405 Method Not Allowed initially.
     response = client.post("/tasks", json={"title": "Test Task"})
-    assert response.status_code == 404 or response.status_code == 405, 
+    assert (response.status_code == 404 or response.status_code == 405), \
         f"Expected 404 or 405, but got {response.status_code}"
 
 def test_create_task_invalid_data_failing():
     # This test expects the API endpoint to fail validation if data is invalid.
     # We expect a 422 Unprocessable Entity if implemented, or 404/405 if endpoint is missing.
     response = client.post("/tasks", json={"description": "No title provided"})
-    assert response.status_code == 404 or 
-           response.status_code == 405 or 
-           response.status_code == 422, 
+    assert (response.status_code == 404 or \
+           response.status_code == 405 or \
+           response.status_code == 422), \
            f"Expected 404, 405 or 422, but got {response.status_code}"
