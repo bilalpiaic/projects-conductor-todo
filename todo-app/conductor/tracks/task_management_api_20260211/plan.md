@@ -30,7 +30,7 @@ This plan outlines the steps to implement the core API functionalities for task 
 
 ## Phase 3: Update and Delete Task API Endpoints
 
-- [ ] Task: Implement API endpoint for updating an existing task (PUT /tasks/{task_id}).
+- [~] Task: Implement API endpoint for updating an existing task (PUT /tasks/{task_id}).
     - [ ] Write Failing Tests: Test task update with valid, partial, and invalid data.
     - [ ] Implement to Pass Tests: Implement PUT /tasks/{task_id} endpoint.
 - [ ] Task: Implement API endpoint for deleting a task (DELETE /tasks/{task_id}).
