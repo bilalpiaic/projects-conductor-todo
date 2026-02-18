@@ -33,7 +33,7 @@ This plan outlines the steps to implement the core API functionalities for task 
 - [x] Task: Implement API endpoint for updating an existing task (PUT /tasks/{task_id}). [392b1d6]
     - [x] Write Failing Tests: Test task update with valid, partial, and invalid data. [339eed0]
     - [x] Implement to Pass Tests: Implement PUT /tasks/{task_id} endpoint. [9310a3b]
-- [ ] Task: Implement API endpoint for deleting a task (DELETE /tasks/{task_id}).
+- [~] Task: Implement API endpoint for deleting a task (DELETE /tasks/{task_id}).
     - [ ] Write Failing Tests: Test deletion of existing and non-existing tasks.
     - [ ] Implement to Pass Tests: Implement DELETE /tasks/{task_id} endpoint.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Update and Delete Task API Endpoints' (Protocol in workflow.md)
