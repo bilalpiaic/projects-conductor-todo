@@ -77,24 +77,46 @@ def test_read_task_nonexistent_id(session_setup):
     response = client.get(f"/tasks/{non_existent_id}")
     assert response.status_code == 404
 
-def test_update_task_api_failing(session_setup):
+def test_update_task_api_success(session_setup):
     # Create a task first
-    post_response = client.post("/tasks", json={"title": "Task to Update"})
+    post_response = client.post("/tasks", json={"title": "Task to Update", "description": "Original description"})
     task_id = post_response.json()["id"]
+    original_updated_at = post_response.json()["updated_at"]
 
     # Attempt to update the task
-    update_data = {"title": "Updated Task Title", "completed": True}
+    update_data = {"title": "Updated Task Title", "completed": True, "description": "New description"}
     response = client.put(f"/tasks/{task_id}", json=update_data)
 
-    # Expecting 404 Not Found or 405 Method Not Allowed initially
-    assert (response.status_code == 404 or response.status_code == 405), \
-        f"Expected 404 or 405, but got {response.status_code}"
+    assert response.status_code == 200
+    updated_task = response.json()
+    assert updated_task["id"] == task_id
+    assert updated_task["title"] == "Updated Task Title"
+    assert updated_task["completed"] is True
+    assert updated_task["description"] == "New description"
+    assert updated_task["updated_at"] > original_updated_at # Check if updated_at is newer
 
-def test_update_task_nonexistent_id_failing(session_setup):
+def test_partial_update_task_api_success(session_setup):
+    # Create a task first
+    post_response = client.post("/tasks", json={"title": "Partial Update Task", "description": "Old description", "completed": False})
+    task_id = post_response.json()["id"]
+    original_updated_at = post_response.json()["updated_at"]
+
+    # Attempt a partial update
+    partial_update_data = {"completed": True}
+    response = client.put(f"/tasks/{task_id}", json=partial_update_data)
+
+    assert response.status_code == 200
+    updated_task = response.json()
+    assert updated_task["id"] == task_id
+    assert updated_task["title"] == "Partial Update Task" # Title should remain unchanged
+    assert updated_task["completed"] is True
+    assert updated_task["description"] == "Old description" # Description should remain unchanged
+    assert updated_task["updated_at"] > original_updated_at
+
+def test_update_task_nonexistent_id_failure(session_setup):
     non_existent_id = UUID("12345678-1234-5678-1234-567812345678")
     update_data = {"title": "Should Not Update"}
     response = client.put(f"/tasks/{non_existent_id}", json=update_data)
 
-    # Expecting 404 Not Found or 405 Method Not Allowed initially
-    assert (response.status_code == 404 or response.status_code == 405), \
-        f"Expected 404 or 405, but got {response.status_code}"
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Task not found"
