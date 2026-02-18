@@ -76,3 +76,25 @@ def test_read_task_nonexistent_id(session_setup):
     non_existent_id = UUID("12345678-1234-5678-1234-567812345678")
     response = client.get(f"/tasks/{non_existent_id}")
     assert response.status_code == 404
+
+def test_update_task_api_failing(session_setup):
+    # Create a task first
+    post_response = client.post("/tasks", json={"title": "Task to Update"})
+    task_id = post_response.json()["id"]
+
+    # Attempt to update the task
+    update_data = {"title": "Updated Task Title", "completed": True}
+    response = client.put(f"/tasks/{task_id}", json=update_data)
+
+    # Expecting 404 Not Found or 405 Method Not Allowed initially
+    assert (response.status_code == 404 or response.status_code == 405), \
+        f"Expected 404 or 405, but got {response.status_code}"
+
+def test_update_task_nonexistent_id_failing(session_setup):
+    non_existent_id = UUID("12345678-1234-5678-1234-567812345678")
+    update_data = {"title": "Should Not Update"}
+    response = client.put(f"/tasks/{non_existent_id}", json=update_data)
+
+    # Expecting 404 Not Found or 405 Method Not Allowed initially
+    assert (response.status_code == 404 or response.status_code == 405), \
+        f"Expected 404 or 405, but got {response.status_code}"
