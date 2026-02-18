@@ -121,22 +121,22 @@ def test_update_task_nonexistent_id_failure(session_setup):
     assert response.status_code == 404
     assert response.json()["detail"] == "Task not found"
 
-def test_delete_task_api_failing(session_setup):
+def test_delete_task_api_success(session_setup):
     # Create a task first
     post_response = client.post("/tasks", json={"title": "Task to Delete"})
     task_id = post_response.json()["id"]
 
     # Attempt to delete the task
-    response = client.delete(f"/tasks/{task_id}")
+    delete_response = client.delete(f"/tasks/{task_id}")
+    assert delete_response.status_code == 204
 
-    # Expecting 404 Not Found or 405 Method Not Allowed initially
-    assert (response.status_code == 404 or response.status_code == 405), \
-        f"Expected 404 or 405, but got {response.status_code}"
+    # Verify the task is no longer retrievable
+    get_response = client.get(f"/tasks/{task_id}")
+    assert get_response.status_code == 404
 
-def test_delete_task_nonexistent_id_failing(session_setup):
+def test_delete_task_nonexistent_id_failure(session_setup):
     non_existent_id = UUID("12345678-1234-5678-1234-567812345678")
     response = client.delete(f"/tasks/{non_existent_id}")
 
-    # Expecting 404 Not Found or 405 Method Not Allowed initially
-    assert (response.status_code == 404 or response.status_code == 405), \
-        f"Expected 404 or 405, but got {response.status_code}"
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Task not found"
