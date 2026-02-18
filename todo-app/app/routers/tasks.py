@@ -77,3 +77,13 @@ def update_task(*, session: Session = Depends(get_session), task_id: UUID, task:
     session.commit()
     session.refresh(db_task)
     return db_task
+
+@router.delete("/{task_id}", status_code=status.HTTP_204_NO_CONTENT) # New endpoint
+def delete_task(*, session: Session = Depends(get_session), task_id: UUID):
+    task = session.get(Task, task_id)
+    if not task:
+        raise HTTPException(status_code=404, detail="Task not found")
+    
+    session.delete(task)
+    session.commit()
+    return {"ok": True} # FastAPI returns 204 No Content for successful deletions if no response_model is specified.
