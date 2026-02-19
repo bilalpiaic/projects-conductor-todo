@@ -13,7 +13,7 @@ This plan outlines the steps to implement the core API functionalities for task 
 - [x] Task: Implement database migrations for the Task model. [5e0e17b]
     - [x] Write Failing Tests: Test migration creation and application. [718427b]
     - [x] Implement to Pass Tests: Implement initial migration for Task model. [aee8de0]
-- [~] Task: Conductor - User Manual Verification 'Phase 1: Database Setup and Task Model' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Database Setup and Task Model' (Protocol in workflow.md) [c361677]
 
 ## Phase 2: Core Task API Endpoints [checkpoint: 33cd15f]
 
@@ -26,7 +26,7 @@ This plan outlines the steps to implement the core API functionalities for task 
 - [x] Task: Implement API endpoint for retrieving a single task by ID (GET /tasks/{task_id}). [0789f66]
     - [x] Write Failing Tests: Test retrieval of existing and non-existing tasks. [8cadee48]
     - [x] Implement to Pass Tests: Implement GET /tasks/{task_id} endpoint. [f9764f7]
-- [~] Task: Conductor - User Manual Verification 'Phase 2: Core Task API Endpoints' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Core Task API Endpoints' (Protocol in workflow.md) [bdb55f8]
 
 ## Phase 3: Update and Delete Task API Endpoints [checkpoint: 00329cb]
 
@@ -36,4 +36,4 @@ This plan outlines the steps to implement the core API functionalities for task 
 - [x] Task: Implement API endpoint for deleting a task (DELETE /tasks/{task_id}). [71cdc85]
     - [x] Write Failing Tests: Test deletion of existing and non-existing tasks. [1aa4097]
     - [x] Implement to Pass Tests: Implement DELETE /tasks/{task_id} endpoint. [67bb63e]
-- [~] Task: Conductor - User Manual Verification 'Phase 3: Update and Delete Task API Endpoints' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Update and Delete Task API Endpoints' (Protocol in workflow.md) [20d613e]
