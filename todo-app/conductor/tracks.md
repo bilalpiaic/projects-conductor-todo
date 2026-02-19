@@ -9,5 +9,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Interactive Next.js Frontend for Task Management**
+- [~] **Track: Interactive Next.js Frontend for Task Management**
   *Link: [./tracks/nextjs_frontend_20260219/](./tracks/nextjs_frontend_20260219/)*

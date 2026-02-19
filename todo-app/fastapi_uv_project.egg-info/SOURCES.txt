@@ -8,6 +8,7 @@ fastapi_uv_project.egg-info/dependency_links.txt
 fastapi_uv_project.egg-info/requires.txt
 fastapi_uv_project.egg-info/top_level.txt
 tests/test_database.py
+tests/test_frontend_scaffold.py
 tests/test_main.py
 tests/test_migrations.py
 tests/test_tasks_api.py
