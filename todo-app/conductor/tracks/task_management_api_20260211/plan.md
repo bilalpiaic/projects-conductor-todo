@@ -28,7 +28,7 @@ This plan outlines the steps to implement the core API functionalities for task 
     - [x] Implement to Pass Tests: Implement GET /tasks/{task_id} endpoint. [f9764f7]
 - [~] Task: Conductor - User Manual Verification 'Phase 2: Core Task API Endpoints' (Protocol in workflow.md)
 
-## Phase 3: Update and Delete Task API Endpoints
+## Phase 3: Update and Delete Task API Endpoints [checkpoint: 00329cb]
 
 - [x] Task: Implement API endpoint for updating an existing task (PUT /tasks/{task_id}). [392b1d6]
     - [x] Write Failing Tests: Test task update with valid, partial, and invalid data. [339eed0]
