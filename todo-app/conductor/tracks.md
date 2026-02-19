@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Implement core API for task management (add, edit, delete tasks)**
+- [x] **Track: Implement core API for task management (add, edit, delete tasks)**
   *Link: [./tracks/task_management_api_20260211/](./tracks/task_management_api_20260211/)*
